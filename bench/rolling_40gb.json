@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-28 22:45:02 PST",
+  "command": "python bench/run_rolling.py --size-gb 40 --vehicles 24",
+  "machine": {
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "ram_gb": 16.0,
+    "python": "3.12.12",
+    "pyspark": "3.5.10",
+    "dagster": "1.13.35",
+    "duckdb": "2.0.1",
+    "load_average_at_start": [
+      2.66,
+      2.81,
+      4.02
+    ]
+  },
+  "rolling": {
+    "raw_gb": 40.013,
+    "raw_rows": 580308407,
+    "driving_hours": 16119.7,
+    "partitions": 540,
+    "partitions_failed": [],
+    "generate_seconds": 174.7,
+    "pipeline_seconds": 4331.3,
+    "wall_seconds_including_generation": 4529.5,
+    "gb_per_minute": 0.5543,
+    "rows_per_minute": 8038755,
+    "scenarios": 136349,
+    "scenarios_per_gb": 3407.6,
+    "trips": 51055,
+    "load_average_at_end": [
+      8.32,
+      9.12,
+      9.57
+    ]
+  },
+  "detectors": {
+    "tolerance_s": 2,
+    "per_type": {
+      "hard_braking": {
+        "truth": 24374,
+        "found": 24115,
+        "detected": 25508,
+        "correct": 24115,
+        "precision": 0.9454,
+        "recall": 0.9894,
+        "f1": 0.9669
+      },
+      "emergency_stop": {
+        "truth": 2366,
+        "found": 2366,
+        "detected": 2586,
+        "correct": 2366,
+        "precision": 0.9149,
+        "recall": 1.0,
+        "f1": 0.9556
+      },
+      "cut_in": {
+        "truth": 38070,
+        "found": 37088,
+        "detected": 37552,
+        "correct": 37088,
+        "precision": 0.9876,
+        "recall": 0.9742,
+        "f1": 0.9809
+      },
+      "cut_in_hard_brake": {
+        "truth": 2477,
+        "found": 2470,
+        "detected": 2472,
+        "correct": 2470,
+        "precision": 0.9992,
+        "recall": 0.9972,
+        "f1": 0.9982
+      },
+      "close_following": {
+        "truth": 24923,
+        "found": 24795,
+        "detected": 25325,
+        "correct": 25251,
+        "precision": 0.9971,
+        "recall": 0.9949,
+        "f1": 0.996
+      },
+      "sharp_lane_change": {
+        "truth": 14575,
+        "found": 13655,
+        "detected": 15141,
+        "correct": 13655,
+        "precision": 0.9019,
+        "recall": 0.9369,
+        "f1": 0.919
+      },
+      "pedestrian_near_miss": {
+        "truth": 7047,
+        "found": 6963,
+        "detected": 7278,
+        "correct": 6963,
+        "precision": 0.9567,
+        "recall": 0.9881,
+        "f1": 0.9721
+      },
+      "cyclist_close_pass": {
+        "truth": 6791,
+        "found": 6063,
+        "detected": 6174,
+        "correct": 6063,
+        "precision": 0.982,
+        "recall": 0.8928,
+        "f1": 0.9353
+      },
+      "stop_and_go": {
+        "truth": 9924,
+        "found": 9906,
+        "detected": 10233,
+        "correct": 10103,
+        "precision": 0.9873,
+        "recall": 0.9982,
+        "f1": 0.9927
+      },
+      "night_rain_driving": {
+        "truth": 4032,
+        "found": 4032,
+        "detected": 4080,
+        "correct": 4080,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "overall": {
+      "truth": 134579,
+      "found": 131453,
+      "detected": 136349,
+      "correct": 132154,
+      "precision": 0.9692,
+      "recall": 0.9768,
+      "f1": 0.973
+    }
+  }
+}

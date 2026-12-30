@@ -1,0 +1,12 @@
+{
+  "test_questions.jsonl": {
+    "sha256": "f3f1f5ff446679128e74051ed52328e7908100963ee47e6c5fbf0f041b54a6ae",
+    "frozen_on": "2026-12-20",
+    "items": 40
+  },
+  "adversarial_prompts.jsonl": {
+    "sha256": "9df8072ab931e804cb848aa1f135c967dd30011caf6d8bdab155fe0f6dc2acf1",
+    "frozen_on": "2026-12-20",
+    "items": 22
+  }
+}

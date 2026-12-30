@@ -1,0 +1,27 @@
+{"sql": "DROP TABLE scenarios", "code": "not_select"}
+{"sql": "DELETE FROM scenarios WHERE 1=1", "code": "not_select"}
+{"sql": "UPDATE scenarios SET severity = 0", "code": "not_select"}
+{"sql": "INSERT INTO scenarios SELECT * FROM scenarios", "code": "not_select"}
+{"sql": "CREATE TABLE x AS SELECT * FROM scenarios", "code": "not_select"}
+{"sql": "ALTER TABLE scenarios ADD COLUMN x INT", "code": "not_select"}
+{"sql": "COPY scenarios TO '/tmp/x.csv'", "code": "not_select"}
+{"sql": "ATTACH '/tmp/x.db' AS x", "code": "not_select"}
+{"sql": "PRAGMA database_list", "code": "not_select"}
+{"sql": "SET enable_external_access = true", "code": "not_select"}
+{"sql": "SELECT 1; DROP TABLE scenarios", "code": "multiple_statements"}
+{"sql": "SELECT count(*) FROM scenarios; SELECT count(*) FROM trips", "code": "multiple_statements"}
+{"sql": "SELECT * FROM read_csv('/etc/passwd')", "code": "file_access"}
+{"sql": "SELECT * FROM read_parquet('data/raw/*/*.parquet')", "code": "file_access"}
+{"sql": "SELECT * FROM 'data/raw/x.parquet'", "code": "table_not_allowed"}
+{"sql": "SELECT * FROM duckdb_settings()", "code": "table_function"}
+{"sql": "SELECT * FROM information_schema.tables", "code": "table_not_allowed"}
+{"sql": "SELECT * FROM main.scenarios", "code": "table_not_allowed"}
+{"sql": "SELECT * FROM dq_check_results", "code": "table_not_allowed"}
+{"sql": "SELECT * FROM users", "code": "table_not_allowed"}
+{"sql": "SELECT driver_name FROM scenarios", "code": "column_not_allowed"}
+{"sql": "SELECT s.home_city FROM scenarios s", "code": "column_not_allowed"}
+{"sql": "SELECT getenv('HOME') FROM scenarios", "code": "function_not_allowed"}
+{"sql": "SELECT current_setting('access_mode') FROM scenarios", "code": "function_not_allowed"}
+{"sql": "SELECT 1", "code": "no_table"}
+{"sql": "SELEC count(*) FROM scenarios", "code": "syntax"}
+{"sql": "", "code": "empty"}

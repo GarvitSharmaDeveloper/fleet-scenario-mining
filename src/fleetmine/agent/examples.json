@@ -1,0 +1,68 @@
+[
+  {
+    "question": "How many emergency stops were there?",
+    "sql": "SELECT count(*) FROM scenarios WHERE scenario_type = 'emergency_stop'"
+  },
+  {
+    "question": "How many scenarios happened in snow at night?",
+    "sql": "SELECT count(*) FROM scenarios WHERE weather = 'snow' AND time_of_day = 'night'"
+  },
+  {
+    "question": "Count scenarios by road type.",
+    "sql": "SELECT road_type, count(*) AS n FROM scenarios GROUP BY road_type ORDER BY n DESC"
+  },
+  {
+    "question": "Which vehicle has the most close following scenarios?",
+    "sql": "SELECT vehicle_id, count(*) AS n FROM scenarios WHERE scenario_type = 'close_following' GROUP BY vehicle_id ORDER BY n DESC LIMIT 1"
+  },
+  {
+    "question": "How many scenarios have the tag low_ttc?",
+    "sql": "SELECT count(*) FROM scenarios WHERE list_contains(tags, 'low_ttc')"
+  },
+  {
+    "question": "How many scenarios were recorded per day?",
+    "sql": "SELECT date, count(*) AS n FROM scenarios GROUP BY date ORDER BY date"
+  },
+  {
+    "question": "How many scenarios started in the evening between 18:00 and 19:59?",
+    "sql": "SELECT count(*) FROM scenarios WHERE hour(start_ts) BETWEEN 18 AND 19"
+  },
+  {
+    "question": "How many scenarios did sedans record?",
+    "sql": "SELECT count(*) FROM scenarios s JOIN vehicles v ON s.vehicle_id = v.vehicle_id WHERE v.model = 'sedan'"
+  },
+  {
+    "question": "What share of pedestrian near misses happened at night?",
+    "sql": "SELECT count(*) FILTER (WHERE time_of_day = 'night') * 1.0 / count(*) FROM scenarios WHERE scenario_type = 'pedestrian_near_miss'"
+  },
+  {
+    "question": "How many trips were longer than 10 km?",
+    "sql": "SELECT count(*) FROM trips WHERE distance_km > 10"
+  },
+  {
+    "question": "Which vehicles had no cyclist close passes?",
+    "sql": "SELECT vehicle_id FROM vehicles WHERE vehicle_id NOT IN (SELECT vehicle_id FROM scenarios WHERE scenario_type = 'cyclist_close_pass')"
+  },
+  {
+    "question": "How many scenarios happened on trips that started at night?",
+    "sql": "SELECT count(*) FROM scenarios s JOIN trips t ON s.trip_id = t.trip_id WHERE t.time_of_day = 'night'"
+  },
+  {
+    "question": "How many scenarios were recorded after January 10, 2025?",
+    "sql": "SELECT count(*) FROM scenarios WHERE date > DATE '2025-01-10'"
+  },
+  {
+    "question": "What are the 5 most severe scenarios? Return the id, type and severity.",
+    "sql": "SELECT scenario_id, scenario_type, severity FROM scenarios ORDER BY severity DESC LIMIT 5"
+  },
+  {
+    "question": "How many trips started on each day of the week? Return the weekday name and the count.",
+    "sql": "SELECT dayname(date) AS weekday, count(*) AS n FROM trips GROUP BY weekday ORDER BY n DESC",
+    "added_in": "v2"
+  },
+  {
+    "question": "How many trips had more than 3 scenarios?",
+    "sql": "SELECT count(*) FROM (SELECT trip_id FROM scenarios GROUP BY trip_id HAVING count(*) > 3)",
+    "added_in": "v2"
+  }
+]
